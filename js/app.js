@@ -252,11 +252,11 @@ function loadChat() {
 const CHAT_WELCOME = { role: "bot", text: "Bonjour ! Je suis l’assistant LMV Solutions. Je réponds à vos questions (services, tarifs, zone d’intervention) et je prépare votre devis en quelques questions.", quick: BOT_QUICK };
 // Vidéos de chantier : modifiez ici l’ordre, les titres et les descriptions (id = code après /shorts/ dans l’URL YouTube).
 const chantierVideos = [
-    { id: "ZwgBj8vx7Wk", title: "Tonte & débroussaillage", text: "Tonte soignée de votre pelouse et débroussaillage des zones envahies, pour retrouver un jardin net et agréable toute l’année.", points: ["Tonte soignée", "Débroussaillage", "Évacuation des déchets incluse"] },
-    { id: "IkoXCEOiOmM", title: "Taille de haies", text: "Taille précise et régulière de vos haies, quelle que soit leur hauteur, avec un rendu propre et des lignes nettes.", points: ["Taille soignée", "Évacuation des déchets incluse", "Tarif au mètre linéaire"] },
-    { id: "6EU5COxU6Fg", title: "Élagage & abattage", text: "Intervention sécurisée sur vos arbres : élagage, réduction de couronne ou abattage selon l’arbre et l’accès au chantier.", points: ["Travaux sécurisés", "Évacuation des déchets incluse", "Devis personnalisé"] },
-    { id: "qe_6DGjSSrs", title: "Évacuation avec broyage", text: "Nous broyons vos végétaux sur place puis évacuons les déchets verts : votre terrain est propre en fin de journée.", points: ["Broyage sur place", "Évacuation des déchets verts", "Valorisation des végétaux"] },
-    { id: "VqMR53SPiG0", title: "Nettoyage extérieur", text: "Remise en état de vos extérieurs : allées, cours, terrasses et abords retrouvent leur propreté d’origine.", points: ["Allées, cours et terrasses", "Élimination de la mousse", "Façades, murs et escaliers"] },
+    { id: "ZwgBj8vx7Wk", city: "Drancy", title: "Démontage d’un arbre", text: "Notre élagueur intervient en hauteur pour couper les branches une à une. Il poursuit le démontage par sections avant la chute de la dernière partie du tronc.", points: ["Élagage en hauteur", "Démontage par sections", "Abattage du tronc"] },
+    { id: "IkoXCEOiOmM", city: "La Celle-Saint-Cloud", title: "Plantations en façade", text: "Nous avons garni les jardinières sous les fenêtres et installé des plantes en pot de part et d’autre de l’entrée. Le feuillage encadre la porte sans gêner le passage.", points: ["Jardinières de fenêtre", "Plantes en pot", "Entrée végétalisée"] },
+    { id: "6EU5COxU6Fg", city: "Franconville", title: "Allée et taille de haies", text: "Nous avons dégagé l’allée pavée et réparti des copeaux de bois de chaque côté. La vidéo montre aussi comment nous taillons le dessus et les côtés des haies pour obtenir des lignes régulières.", points: ["Allée dégagée", "Paillage en copeaux de bois", "Taille de haies"] },
+    { id: "qe_6DGjSSrs", city: "Beauvais", title: "Réouverture d’un passage", text: "Au-delà des marches, la végétation masquait le passage entre les arbres. Nous avons dégagé le sol et les abords pour rouvrir l’accès au fond du jardin.", points: ["Végétation dense", "Abords dégagés", "Passage rouvert"] },
+    { id: "VqMR53SPiG0", city: "Auneuil", title: "Débroussaillage d’un terrain", text: "Les herbes hautes recouvraient une partie du jardin et bordaient l’escalier. Après le débroussaillage, on distingue à nouveau les dalles du chemin et les limites du terrain.", points: ["Coupe des herbes hautes", "Pied de l’escalier dégagé", "Chemin accessible"] },
 ];
 function ChantierVideo({ id, index, title }) {
     const [playing, setPlaying] = useState(false);
@@ -395,6 +395,7 @@ function ChantiersPage() {
             React.createElement(ChantierVideo, { id: v.id, index: index, title: v.title }),
             React.createElement("div", { className: "flex min-w-0 flex-1 flex-col justify-center gap-2" },
                 React.createElement("h3", { className: "text-base font-semibold leading-tight text-[#c9a86a]" }, v.title),
+                React.createElement("div", { className: "flex items-center gap-1 text-[13px] font-medium leading-tight text-white/90" }, React.createElement("svg", { width: 14, height: 14, viewBox: "0 0 24 24", fill: "none", stroke: "#c9a86a", strokeWidth: 2, "aria-hidden": true, className: "shrink-0" }, React.createElement("path", { d: "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" }), React.createElement("circle", { cx: 12, cy: 10, r: 3 })), v.city),
                 React.createElement("p", { className: "text-[13px] leading-snug text-white/80" }, v.text),
                 React.createElement("ul", { className: "flex flex-col gap-1 text-[12px] leading-snug text-white/70" }, v.points.map((p) => React.createElement("li", { key: p, className: "flex gap-1.5" },
                     React.createElement("span", { "aria-hidden": "true", className: "text-[#c9a86a]" }, "•"), p)))))),
